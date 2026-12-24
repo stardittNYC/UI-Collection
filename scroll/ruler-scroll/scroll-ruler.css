@@ -1,0 +1,311 @@
+.scroll-ruler {
+  --ruler-width: 60px;
+  --ruler-nav: 48px;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  color: var(--ruler-ink, #f2f1ee);
+}
+
+.scroll-ruler[data-side="left"] {
+  --ruler-outer: left;
+}
+
+.scroll-ruler__rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--ruler-width);
+  overflow: hidden;
+  cursor: crosshair;
+  pointer-events: auto;
+  background: var(--ruler-rail, transparent);
+  touch-action: none;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__rail {
+  right: 0;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__rail {
+  left: 0;
+}
+
+.scroll-ruler__frost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  background: color-mix(in srgb, var(--ruler-bg, #121316) 55%, transparent);
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__frost {
+  mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 40%, transparent 100%);
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__frost {
+  mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 40%, transparent 100%);
+}
+
+.scroll-ruler__tick {
+  position: absolute;
+  top: 0;
+  height: 1px;
+  background: var(--ruler-ink, #f2f1ee);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__tick {
+  right: 0;
+  transform-origin: right center;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__tick {
+  left: 0;
+  transform-origin: left center;
+}
+
+.scroll-ruler__tick--minor {
+  width: 10px;
+}
+
+.scroll-ruler__tick--major {
+  width: 20px;
+}
+
+.scroll-ruler__pct {
+  position: absolute;
+  top: 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--ruler-ink, #f2f1ee);
+  pointer-events: none;
+  will-change: transform, opacity;
+  white-space: nowrap;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__pct {
+  right: 24px;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__pct {
+  left: 24px;
+}
+
+.scroll-ruler__bracket {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--ruler-ink, #f2f1ee) 10%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ruler-ink, #f2f1ee) 50%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ruler-ink, #f2f1ee) 50%, transparent);
+  opacity: 0;
+  will-change: transform, height, opacity;
+}
+
+.scroll-ruler__ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--ruler-ink, #f2f1ee);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.scroll-ruler__needle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ruler-accent, #2d81ff);
+  box-shadow: 0 0 6px var(--ruler-accent, #2d81ff);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.scroll-ruler__odometer {
+  position: absolute;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--ruler-accent-ink, #74aaff);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__odometer {
+  right: 2px;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__odometer {
+  left: 2px;
+}
+
+.scroll-ruler__digit {
+  display: block;
+  width: 0.72em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.scroll-ruler__digit-strip {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.scroll-ruler__digit-strip span {
+  display: block;
+  height: 1em;
+  text-align: center;
+}
+
+.scroll-ruler__pct-sign {
+  margin-left: 0.08em;
+}
+
+.scroll-ruler__labels {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: min(360px, 46vw);
+  pointer-events: none;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__labels {
+  right: 0;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__labels {
+  left: 0;
+}
+
+.scroll-ruler__pool {
+  position: absolute;
+  width: 240px;
+  height: 150px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in srgb, var(--ruler-bg, #121316) 62%, transparent) 0%,
+    color-mix(in srgb, var(--ruler-bg, #121316) 18%, transparent) 46%,
+    transparent 74%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0.9;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__pool {
+  right: 8px;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__pool {
+  left: 8px;
+}
+
+.scroll-ruler__pool--bottom {
+  bottom: 0;
+}
+
+.scroll-ruler__label {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ruler-ink-strong, #ffffff);
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-weight: 620;
+  font-stretch: 118%;
+  font-variation-settings: "wdth" 118;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  text-shadow: 0 0 4px var(--ruler-bg, #121316), 0 0 10px var(--ruler-bg, #121316);
+  will-change: transform, opacity, font-size;
+}
+
+.scroll-ruler[data-side="right"] .scroll-ruler__label {
+  right: 68px;
+  transform-origin: right center;
+  text-align: right;
+}
+
+.scroll-ruler[data-side="left"] .scroll-ruler__label {
+  left: 68px;
+  transform-origin: left center;
+  text-align: left;
+}
+
+.scroll-ruler__label.is-flipping .scroll-ruler__letter {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.scroll-ruler__letter {
+  display: inline-block;
+  will-change: transform;
+}
+
+.scroll-ruler__reduced {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  padding: 12px 16px 16px;
+  background: color-mix(in srgb, var(--ruler-bg, #121316) 88%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--ruler-ink, #f2f1ee) 16%, transparent);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.scroll-ruler__reduced a {
+  color: var(--ruler-ink-strong, #ffffff);
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-weight: 620;
+  font-stretch: 118%;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.scroll-ruler__reduced a:hover,
+.scroll-ruler__reduced a:focus-visible {
+  color: var(--ruler-accent-ink, #74aaff);
+}
+
+html.scroll-ruler-active {
+  scrollbar-width: none;
+}
+
+html.scroll-ruler-active::-webkit-scrollbar {
+  display: none;
+}

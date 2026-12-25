@@ -43,6 +43,8 @@ export type FilmstripMetrics = {
   scrollP: number;
   playheadY: number;
   inset: number;
+  trackTop: number;
+  trackHeight: number;
 };
 
 const PLAYHEAD_INSET = 10;
@@ -58,7 +60,10 @@ export function readMetrics(navOffset: number, scrollY: number): FilmstripMetric
   const y = clamp(scrollY, 0, maxScroll);
   const scrollP = y / maxScroll;
   const inset = PLAYHEAD_INSET;
-  const playheadY = inset + scrollP * Math.max(1, vh - inset * 2);
+  const trackTop = Math.max(0, navOffset);
+  const trackHeight = Math.max(1, vh - trackTop);
+  const playheadY =
+    trackTop + inset + scrollP * Math.max(1, trackHeight - inset * 2);
 
   return {
     scrollY: y,
@@ -69,19 +74,25 @@ export function readMetrics(navOffset: number, scrollY: number): FilmstripMetric
     scrollP,
     playheadY,
     inset,
+    trackTop,
+    trackHeight,
   };
 }
 
 export function scrollFromRailY(clientY: number, metrics: FilmstripMetrics): number {
-  const span = Math.max(1, metrics.vh - metrics.inset * 2);
-  const progress = clamp((clientY - metrics.inset) / span, 0, 1);
+  const span = Math.max(1, metrics.trackHeight - metrics.inset * 2);
+  const progress = clamp((clientY - metrics.trackTop - metrics.inset) / span, 0, 1);
   return progress * metrics.maxScroll;
 }
 
 export function slateCenterY(sectionTop: number, metrics: FilmstripMetrics): number {
   const jumpY = Math.max(0, sectionTop - metrics.navOffset);
   const progress = clamp(jumpY / metrics.maxScroll, 0, 1);
-  return metrics.inset + progress * Math.max(1, metrics.vh - metrics.inset * 2);
+  return (
+    metrics.trackTop +
+    metrics.inset +
+    progress * Math.max(1, metrics.trackHeight - metrics.inset * 2)
+  );
 }
 
 export function frameIndex(progress: number, totalFrames: number): number {

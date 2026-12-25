@@ -41,7 +41,7 @@ html[data-theme="light"] .filmstrip-scroll,
 
 .filmstrip-scroll__rail {
   position: absolute;
-  top: 0;
+  top: var(--filmstrip-nav);
   right: 0;
   bottom: 0;
   width: var(--filmstrip-width);
@@ -308,18 +308,20 @@ html[data-theme="light"] .filmstrip-scroll__slate,
 }
 
 .filmstrip-scroll.filmstrip-scroll__line {
+  top: var(--filmstrip-nav, 56px);
   left: auto;
   width: 2px;
+  height: calc(100% - var(--filmstrip-nav, 56px));
   background: color-mix(in srgb, var(--filmstrip-playhead, #ffffff) 18%, transparent);
 }
 
 .filmstrip-scroll__line {
   position: fixed;
-  top: 0;
+  top: var(--filmstrip-nav, 56px);
   right: 0;
   z-index: 40;
   width: 2px;
-  height: 100%;
+  height: calc(100% - var(--filmstrip-nav, 56px));
   background: color-mix(in srgb, var(--filmstrip-playhead, #ffffff) 18%, transparent);
   pointer-events: none;
 }
@@ -347,10 +349,10 @@ html[data-theme="light"] .filmstrip-scroll__line-fill {
 
 .filmstrip-scroll__reduced-track {
   position: absolute;
-  top: 0;
+  top: var(--filmstrip-nav, 56px);
   right: 0;
   width: 3px;
-  height: 100%;
+  height: calc(100% - var(--filmstrip-nav, 56px));
   background: color-mix(in srgb, var(--filmstrip-playhead, #ffffff) 16%, transparent);
 }
 

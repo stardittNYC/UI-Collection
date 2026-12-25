@@ -687,28 +687,29 @@ export function FilmstripScroll({
       root.style.setProperty("--filmstrip-sprocket-now", sprocket);
 
       const playheadY = metrics.playheadY;
+      const railPlayheadY = playheadY - metrics.trackTop;
       if (playheadRef.current) {
-        playheadRef.current.style.transform = `translate3d(0, ${playheadY}px, 0)`;
+        playheadRef.current.style.transform = `translate3d(0, ${railPlayheadY}px, 0)`;
       }
       if (nodeRef.current) {
-        nodeRef.current.style.transform = `translate3d(0, ${playheadY}px, 0)`;
+        nodeRef.current.style.transform = `translate3d(0, ${railPlayheadY}px, 0)`;
       }
       if (stemRef.current) {
-        stemRef.current.style.transform = `translate3d(0, ${playheadY}px, 0)`;
-        stemRef.current.style.height = `${Math.max(0, metrics.vh - playheadY)}px`;
+        stemRef.current.style.transform = `translate3d(0, ${railPlayheadY}px, 0)`;
+        stemRef.current.style.height = `${Math.max(0, metrics.trackHeight - railPlayheadY)}px`;
       }
 
       if (filmRef.current) {
         const filmHeight = frameSlots.length * FRAME_STRIDE;
-        const travel = Math.max(0, filmHeight - metrics.vh);
+        const travel = Math.max(0, filmHeight - metrics.trackHeight);
         filmRef.current.style.transform = `translate3d(0, ${-metrics.scrollP * travel}px, 0)`;
       }
 
       measured.forEach((section, index) => {
         const slate = slateRefs.current[index];
         if (!slate) return;
-        const center = slateCenterY(section.top, metrics);
-        const top = clamp(center - 26, 8, metrics.vh - 60);
+        const center = slateCenterY(section.top, metrics) - metrics.trackTop;
+        const top = clamp(center - 26, 8, metrics.trackHeight - 60);
         slate.style.transform = `translate3d(0, ${top}px, 0)`;
       });
 

@@ -47,7 +47,7 @@ Give each section element a matching `id`. The filmstrip reads those anchors on 
 | `totalFrames` | `100` | Frame counter span, `FRM 001` through `FRM 100` |
 | `idleWidth` | `22` | Resting rail width in px |
 | `activeWidth` | `68` | Expanded rail width in px |
-| `navOffset` | `56` | Sticky nav height in px |
+| `navOffset` | `56` | Sticky nav height in px. The rail starts below this band |
 | `showTooltip` | `true` | Frosted playhead readout |
 | `mobileBehavior` | `"line"` | Narrow viewports keep a 2px edge line, or hide |
 | `lenis` | optional | External Lenis instance |
@@ -73,4 +73,4 @@ Dark and light palettes follow `html[data-theme]`.
 
 ## Behavior
 
-The interactive rail runs on wide screens with a fine pointer and motion allowed. Hover, drag, or a passing scroll expands the strip from the idle sprocket rail to the contact sheet. Reduced motion shows a static edge track and section links. Touch and narrow screens keep native scrolling with an optional edge line.
+The interactive rail runs on wide screens with a fine pointer and motion allowed. Hover, drag, or a passing scroll expands the strip from the idle sprocket rail to the contact sheet. The desktop rail, playhead mapping, chapter slates, and tooltip start below `navOffset` so a sticky top navbar stays clickable. Reduced motion shows a static edge track and section links. Touch and narrow screens keep native scrolling with an optional edge line that also starts below `navOffset`.

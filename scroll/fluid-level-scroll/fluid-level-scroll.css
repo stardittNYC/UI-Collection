@@ -1,0 +1,577 @@
+.fluid-level-scroll {
+  --fluid-nav: 56px;
+  --fluid-inset: 24px;
+  --fluid-tube-width: 8px;
+  --fluid-hitbox-width: 34px;
+  --fluid-edge: 12px;
+
+  /* Dark mode — Abyssal Obsidian */
+  color-scheme: dark;
+  --fluid-tube-bg-a: rgba(255, 255, 255, 0.06);
+  --fluid-tube-bg-b: rgba(255, 255, 255, 0.015);
+  --fluid-tube-bg-c: rgba(0, 0, 0, 0.68);
+  --fluid-tube-border: rgba(255, 255, 255, 0.13);
+  --fluid-tube-border-active: rgba(103, 232, 249, 0.44);
+  --fluid-tube-shadow: inset 0 0 6px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  --fluid-tube-shadow-active: inset 0 0 8px rgba(0, 0, 0, 0.72), 0 0 20px rgba(14, 165, 233, 0.25);
+  --fluid-sheen: rgba(255, 255, 255, 0.28);
+  --fluid-tick: rgba(255, 255, 255, 0.16);
+  --fluid-tick-major: rgba(255, 255, 255, 0.34);
+  --fluid-tick-active: rgba(103, 232, 249, 0.85);
+  --fluid-wp-ink: rgba(255, 255, 255, 0.44);
+  --fluid-wp-ink-hover: #e0f2fe;
+  --fluid-wp-active: #67e8f9;
+  --fluid-wp-glow: rgba(103, 232, 249, 0.75);
+  --fluid-tooltip-bg: rgba(10, 13, 18, 0.88);
+  --fluid-tooltip-border: rgba(103, 232, 249, 0.3);
+  --fluid-tooltip-ink: #f4f4f5;
+  --fluid-tooltip-accent: #67e8f9;
+  --fluid-tooltip-muted: rgba(103, 232, 249, 0.86);
+  --fluid-tooltip-divider: rgba(255, 255, 255, 0.15);
+  --fluid-tooltip-shadow: 0 10px 30px rgba(0, 0, 0, 0.58), 0 0 18px rgba(14, 116, 144, 0.24);
+  --fluid-bubble: rgba(224, 242, 254, 0.62);
+  --fluid-caustic: rgba(224, 242, 254, 0.28);
+  --fluid-meniscus-hi: rgba(224, 242, 254, 0.96);
+  --fluid-meniscus-mid: rgba(103, 232, 249, 0.78);
+  --fluid-focus-ring: rgba(103, 232, 249, 0.58);
+  --fluid-reduced-bg: rgba(10, 13, 18, 0.72);
+  --fluid-reduced-border: rgba(255, 255, 255, 0.12);
+
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Light mode — Glacial Glass */
+html[data-theme="light"] .fluid-level-scroll,
+.fluid-level-scroll[data-theme="light"] {
+  color-scheme: light;
+  --fluid-tube-bg-a: rgba(255, 255, 255, 0.92);
+  --fluid-tube-bg-b: rgba(226, 232, 240, 0.65);
+  --fluid-tube-bg-c: rgba(148, 163, 184, 0.34);
+  --fluid-tube-border: rgba(15, 23, 42, 0.16);
+  --fluid-tube-border-active: rgba(8, 145, 178, 0.56);
+  --fluid-tube-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(255, 255, 255, 0.9);
+  --fluid-tube-shadow-active: inset 0 1px 5px rgba(15, 23, 42, 0.18), 0 0 16px rgba(8, 145, 178, 0.24);
+  --fluid-sheen: rgba(255, 255, 255, 0.78);
+  --fluid-tick: rgba(15, 23, 42, 0.18);
+  --fluid-tick-major: rgba(15, 23, 42, 0.38);
+  --fluid-tick-active: #0891b2;
+  --fluid-wp-ink: rgba(15, 23, 42, 0.48);
+  --fluid-wp-ink-hover: #0f172a;
+  --fluid-wp-active: #0e7490;
+  --fluid-wp-glow: rgba(8, 145, 178, 0.48);
+  --fluid-tooltip-bg: rgba(255, 255, 255, 0.92);
+  --fluid-tooltip-border: rgba(8, 145, 178, 0.34);
+  --fluid-tooltip-ink: #0f172a;
+  --fluid-tooltip-accent: #0e7490;
+  --fluid-tooltip-muted: #0891b2;
+  --fluid-tooltip-divider: rgba(15, 23, 42, 0.14);
+  --fluid-tooltip-shadow: 0 10px 28px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.8);
+  --fluid-bubble: rgba(255, 255, 255, 0.78);
+  --fluid-caustic: rgba(255, 255, 255, 0.48);
+  --fluid-meniscus-hi: rgba(255, 255, 255, 0.95);
+  --fluid-meniscus-mid: rgba(34, 211, 238, 0.82);
+  --fluid-focus-ring: rgba(8, 145, 178, 0.58);
+  --fluid-reduced-bg: rgba(255, 255, 255, 0.84);
+  --fluid-reduced-border: rgba(15, 23, 42, 0.12);
+}
+
+/* Rail root cleared below sticky nav */
+.fluid-level-scroll__root {
+  position: fixed;
+  top: var(--fluid-nav);
+  right: var(--fluid-edge);
+  bottom: 0;
+  width: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+/* Invisible Fitts's Law Grab Hitbox */
+.fluid-level-scroll__hitbox {
+  position: relative;
+  width: var(--fluid-hitbox-width);
+  height: calc(100% - var(--fluid-inset) * 2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition: box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.fluid-level-scroll__hitbox:active,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__hitbox {
+  cursor: grabbing;
+}
+
+.fluid-level-scroll__hitbox:focus-visible {
+  box-shadow: 0 0 0 2px var(--fluid-focus-ring), 0 0 18px var(--fluid-wp-glow);
+}
+
+/* Recessed Glass Capillary Tube */
+.fluid-level-scroll__tube {
+  position: relative;
+  width: var(--fluid-tube-width);
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--fluid-tube-bg-a),
+    var(--fluid-tube-bg-b) 45%,
+    var(--fluid-tube-bg-c) 100%
+  );
+  border: 1px solid var(--fluid-tube-border);
+  box-shadow: var(--fluid-tube-shadow);
+  overflow: hidden;
+  opacity: 0.84;
+  transition:
+    opacity 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fluid-level-scroll.is-hovered .fluid-level-scroll__tube,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__tube,
+.fluid-level-scroll__hitbox:focus-visible .fluid-level-scroll__tube {
+  opacity: 1;
+  border-color: var(--fluid-tube-border-active);
+  box-shadow: var(--fluid-tube-shadow-active);
+}
+
+.fluid-level-scroll.is-dragging .fluid-level-scroll__tube {
+  transform: scaleX(1.22);
+}
+
+/* Descending Fluid Column */
+.fluid-level-scroll__column {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0%;
+  border-radius: 9999px 9999px 0 0;
+  will-change: height, background;
+  overflow: visible;
+  transition: box-shadow 220ms ease;
+}
+
+/* Clipped inner layer for bubbles & caustic shimmer */
+.fluid-level-scroll__column-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Moving caustic shimmer inside the liquid */
+.fluid-level-scroll__caustic {
+  position: absolute;
+  left: -40%;
+  right: -40%;
+  top: -60px;
+  height: 60px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    var(--fluid-caustic),
+    transparent
+  );
+  opacity: 0.65;
+  transform: translateY(-100%);
+  animation: fluid-caustic-drift 4.2s linear infinite;
+}
+
+.fluid-level-scroll.is-scrolling .fluid-level-scroll__caustic,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__caustic {
+  animation-duration: 1.9s;
+  opacity: 0.95;
+}
+
+@keyframes fluid-caustic-drift {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(1400%);
+  }
+}
+
+/* Rising micro-bubbles inside the fluid column */
+.fluid-level-scroll__bubble {
+  position: absolute;
+  bottom: -6px;
+  border-radius: 9999px;
+  background: var(--fluid-bubble);
+  opacity: 0;
+  animation: fluid-bubble-rise var(--bubble-dur, 4.6s) ease-in infinite;
+  animation-delay: var(--bubble-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.fluid-level-scroll.is-scrolling .fluid-level-scroll__bubble,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__bubble {
+  animation-duration: calc(var(--bubble-dur, 4.6s) * 0.55);
+}
+
+@keyframes fluid-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  65% {
+    transform: translate3d(var(--bubble-sway, 1.5px), -95px, 0) scale(1);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(calc(var(--bubble-sway, 1.5px) * -0.7), -190px, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* Animated SVG wave meniscus at bottom leading edge */
+.fluid-level-scroll__meniscus {
+  position: absolute;
+  bottom: -5px;
+  left: -1px;
+  right: -1px;
+  height: 10px;
+  border-radius: 50%;
+  transform-origin: center center;
+  will-change: transform, background, box-shadow;
+  transition: box-shadow 220ms ease;
+}
+
+.fluid-level-scroll__wave {
+  position: absolute;
+  bottom: -2px;
+  left: -50%;
+  width: 200%;
+  height: 8px;
+  opacity: 0.7;
+  animation: fluid-wave-slide 2.8s linear infinite;
+  will-change: transform;
+}
+
+.fluid-level-scroll.is-scrolling .fluid-level-scroll__wave,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__wave {
+  animation-duration: 1.15s;
+  opacity: 0.95;
+}
+
+@keyframes fluid-wave-slide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(25%);
+  }
+}
+
+/* Glass specular highlight */
+.fluid-level-scroll__sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 1.5px;
+  width: 1.5px;
+  background: linear-gradient(
+    to bottom,
+    var(--fluid-sheen),
+    transparent 42%,
+    var(--fluid-sheen) 88%,
+    transparent
+  );
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+/* Minor Graduation Ticks */
+.fluid-level-scroll__ticks {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.fluid-level-scroll__tick {
+  position: absolute;
+  right: calc(50% + var(--fluid-tube-width) * 0.5 + 5px);
+  width: 5px;
+  height: 1px;
+  background: var(--fluid-tick);
+  transform-origin: right center;
+  transform: translateY(-50%) scaleX(1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
+}
+
+.fluid-level-scroll__tick.is-major {
+  width: 8px;
+  background: var(--fluid-tick-major);
+}
+
+/* Waypoint Markers */
+.fluid-level-scroll__waypoints {
+  position: fixed;
+  top: calc(var(--fluid-nav) + var(--fluid-inset));
+  bottom: var(--fluid-inset);
+  right: var(--fluid-edge);
+  width: 156px;
+  pointer-events: none;
+  z-index: 51;
+}
+
+.fluid-level-scroll__wp {
+  position: absolute;
+  right: 17px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  border-radius: 6px;
+}
+
+.fluid-level-scroll__wp-label {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fluid-wp-ink);
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+  white-space: nowrap;
+}
+
+.fluid-level-scroll__wp-tick {
+  position: relative;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--fluid-tick-major);
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.fluid-level-scroll.is-hovered .fluid-level-scroll__wp-label,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__wp-label,
+.fluid-level-scroll__wp:hover .fluid-level-scroll__wp-label,
+.fluid-level-scroll__wp:focus-visible .fluid-level-scroll__wp-label,
+.fluid-level-scroll__wp.is-active .fluid-level-scroll__wp-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fluid-level-scroll__wp:hover .fluid-level-scroll__wp-label {
+  color: var(--fluid-wp-ink-hover);
+}
+
+.fluid-level-scroll__wp.is-active .fluid-level-scroll__wp-tick {
+  width: 17px;
+  background: var(--fluid-wp-active);
+  box-shadow: 0 0 8px var(--fluid-wp-glow);
+}
+
+.fluid-level-scroll__wp.is-active .fluid-level-scroll__wp-tick::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  border: 1px solid var(--fluid-wp-active);
+  transform: translate(50%, -50%) scale(0.8);
+  opacity: 0;
+  animation: fluid-wp-pulse 1.1s ease-out 1;
+}
+
+@keyframes fluid-wp-pulse {
+  0% {
+    transform: translate(50%, -50%) scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(50%, -50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+.fluid-level-scroll__wp.is-active .fluid-level-scroll__wp-label {
+  color: var(--fluid-wp-active);
+}
+
+/* Floating Depth Tooltip */
+.fluid-level-scroll__tooltip {
+  position: fixed;
+  right: 58px;
+  top: 0;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) translateX(10px) scale(0.95);
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: top, opacity, transform;
+}
+
+.fluid-level-scroll.is-hovered .fluid-level-scroll__tooltip,
+.fluid-level-scroll.is-dragging .fluid-level-scroll__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.fluid-level-scroll.is-dragging .fluid-level-scroll__tooltip {
+  transform: translateY(-50%) translateX(-4px) scale(1.03);
+}
+
+.fluid-level-scroll__tooltip-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--fluid-tooltip-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--fluid-tooltip-border);
+  box-shadow: var(--fluid-tooltip-shadow);
+}
+
+.fluid-level-scroll__tooltip-pct {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--fluid-tooltip-accent);
+  min-width: 34px;
+  text-align: right;
+}
+
+.fluid-level-scroll__tooltip-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--fluid-tooltip-divider);
+}
+
+.fluid-level-scroll__tooltip-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.fluid-level-scroll__tooltip-section {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fluid-tooltip-ink);
+  white-space: nowrap;
+}
+
+.fluid-level-scroll__tooltip-zone {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fluid-tooltip-muted);
+  white-space: nowrap;
+}
+
+/* Mobile / narrow edge line fallback */
+.fluid-level-scroll__edge-line {
+  position: fixed;
+  top: var(--fluid-nav);
+  right: 0;
+  bottom: 0;
+  width: 2.5px;
+  pointer-events: none;
+  z-index: 40;
+  background: var(--fluid-tube-border);
+}
+
+.fluid-level-scroll__edge-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(to bottom, #67e8f9, #0e7490, #0a2540);
+  will-change: transform;
+}
+
+/* Reduced-motion static section bar */
+.fluid-level-scroll__reduced {
+  position: fixed;
+  top: calc(var(--fluid-nav) + 20px);
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--fluid-reduced-bg);
+  border: 1px solid var(--fluid-reduced-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+.fluid-level-scroll__reduced-link {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fluid-wp-ink);
+  text-decoration: none;
+  text-align: right;
+  padding: 2px 0;
+}
+
+.fluid-level-scroll__reduced-link:hover,
+.fluid-level-scroll__reduced-link:focus-visible {
+  color: var(--fluid-wp-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fluid-level-scroll__caustic,
+  .fluid-level-scroll__bubble,
+  .fluid-level-scroll__wave,
+  .fluid-level-scroll__wp.is-active .fluid-level-scroll__wp-tick::after {
+    animation: none !important;
+  }
+  .fluid-level-scroll__tube,
+  .fluid-level-scroll__tick,
+  .fluid-level-scroll__wp-label,
+  .fluid-level-scroll__wp-tick,
+  .fluid-level-scroll__tooltip {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .fluid-level-scroll__waypoints {
+    display: none;
+  }
+  .fluid-level-scroll__root {
+    right: 4px;
+  }
+}
